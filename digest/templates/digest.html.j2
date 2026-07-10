@@ -1,0 +1,1571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Daily — {{ date }}</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#2563eb">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script>
+  document.documentElement.className += ' js';
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'dark' && t !== 'light') { t = 'light'; }   /* editorial: light-first */
+    document.documentElement.classList.add(t);
+  })();
+</script>
+<style>
+  /* ════════════════════════════════════════════════════════════════
+     AI Daily — Professional SaaS theme
+     neutral grays · blue accent · system fonts · data-forward
+     ════════════════════════════════════════════════════════════════ */
+
+  :root.light {
+    --bg:        #f8f9fb;
+    --surface:   #ffffff;
+    --surface-2: #f1f3f6;
+    --panel:     #ffffff;
+    --line:      #e2e5ea;
+    --line-2:    #cdd1d8;
+    --text:      #0f1117;
+    --text-2:    #4a5568;
+    --text-3:    #8896ab;
+    --accent:    #2563eb;   /* blue-600         */
+    --accent-2:  #3b82f6;   /* blue-500         */
+    --accent-3:  #1d4ed8;   /* blue-700         */
+    --warn:      #dc2626;
+    --amber:     #d97706;
+    --green:     #059669;
+    --glow:      rgba(37,99,235,0.15);
+    --glow-soft: rgba(37,99,235,0.06);
+    --shadow:    0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.06);
+  }
+  :root.dark {
+    --bg:        #0d1017;
+    --surface:   #151b27;
+    --surface-2: #1c2333;
+    --panel:     #151b27;
+    --line:      #242e42;
+    --line-2:    #2e3d56;
+    --text:      #e8edf4;
+    --text-2:    #8fa3be;
+    --text-3:    #556478;
+    --accent:    #3b82f6;
+    --accent-2:  #60a5fa;
+    --accent-3:  #2563eb;
+    --warn:      #f87171;
+    --amber:     #fbbf24;
+    --green:     #34d399;
+    --glow:      rgba(59,130,246,0.2);
+    --glow-soft: rgba(59,130,246,0.08);
+    --shadow:    0 1px 3px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.4);
+  }
+
+  :root {
+    --pad: clamp(16px, 4vw, 56px);
+    --radius: 8px;
+    --font: -apple-system, "Segoe UI", "Inter", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: "SF Mono", "Cascadia Code", "Consolas", monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--font); font-size: 14px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--glow); }
+
+  /* ── Top bar ───────────────────────────────────────────────────── */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .topbar-row { display: flex; align-items: center; gap: 14px; padding: 0 var(--pad); height: 48px; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 6px; flex: none;
+    font-size: 13px; font-weight: 700; letter-spacing: .04em; color: var(--text);
+    text-transform: uppercase; white-space: nowrap;
+  }
+  .brand .slash { color: var(--accent); }
+  .brand .pulse { display: none; }
+
+  .global-search { position: relative; display: flex; align-items: center; flex: 1 1 auto; min-width: 0; max-width: 560px; margin: 0 auto; }
+  .global-search .gico { position: absolute; left: 11px; font-size: 13px; color: var(--text-3); pointer-events: none; }
+  #global-search {
+    width: 100%; font-size: 13px; color: var(--text); font-family: var(--font);
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 6px; padding: 7px 56px 7px 32px; outline: none; transition: border-color .12s, box-shadow .12s;
+  }
+  #global-search::placeholder { color: var(--text-3); }
+  #global-search:focus { border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px var(--glow-soft); }
+  .kbd {
+    position: absolute; right: 9px; font-size: 10.5px; color: var(--text-3);
+    border: 1px solid var(--line-2); border-radius: 4px; padding: 1px 5px; pointer-events: none;
+    font-family: var(--font-mono);
+  }
+  .gclear {
+    position: absolute; right: 7px; font-size: 15px; line-height: 1; color: var(--text-3);
+    background: transparent; border: none; cursor: pointer; padding: 4px 6px; border-radius: 5px;
+  }
+  .gclear:hover { color: var(--text); background: var(--surface-2); }
+
+  .topbar-meta { display: flex; align-items: center; gap: 10px; flex: none; }
+  .clock { font-size: 12px; color: var(--text-3); white-space: nowrap; }
+  .clock .blink { display: none; }
+  .theme-toggle {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 500;
+    color: var(--text-3); background: transparent; border: 1px solid var(--line);
+    cursor: pointer; border-radius: 5px; padding: 5px 10px; transition: border-color .12s, color .12s;
+    font-family: var(--font);
+  }
+  .theme-toggle:hover { color: var(--text); border-color: var(--line-2); }
+
+  /* ── Shell ─────────────────────────────────────────────────────── */
+  .shell { display: grid; grid-template-columns: 192px minmax(0, 1fr); align-items: start; }
+  nav.tabs {
+    position: sticky; top: 48px; align-self: start;
+    border-right: 1px solid var(--line); padding: 20px 12px 40px;
+    display: flex; flex-direction: column; gap: 1px; min-height: calc(100vh - 48px);
+  }
+  nav.tabs::before {
+    content: "Navigation"; font-family: var(--font);
+    font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--text-3); padding: 2px 10px 12px;
+  }
+  nav.tabs button {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 13px; font-weight: 450; color: var(--text-2); text-align: left;
+    padding: 7px 10px; border: none; border-radius: 5px;
+    background: transparent; cursor: pointer; transition: background .1s, color .1s;
+    font-family: var(--font);
+  }
+  nav.tabs button:hover { background: var(--surface-2); color: var(--text); }
+  nav.tabs button.active {
+    background: var(--surface-2); color: var(--accent); font-weight: 600;
+    border-left: 2px solid var(--accent); margin-left: -2px; padding-left: 12px;
+  }
+  nav.tabs button .badge {
+    font-size: 10.5px; font-weight: 600; color: var(--text-3);
+    background: var(--surface-2); border-radius: 999px; padding: 1px 7px; min-width: 20px; text-align: center;
+  }
+  nav.tabs button.active .badge { color: var(--accent); background: var(--glow-soft); }
+
+  .wrap { padding: 0 var(--pad) 80px; min-width: 0; }
+
+  /* ── Panels ────────────────────────────────────────────────────── */
+  .panel { padding-top: 28px; }
+  .js .panel { display: none; }
+  .js .panel.active { display: block; animation: panelIn .2s ease; }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  .panel-head {
+    font-size: 20px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2;
+    margin: 0 0 6px; color: var(--text);
+  }
+  .panel-sub { color: var(--text-3); font-size: 13px; margin: 0 0 24px; }
+
+  .hero-kicker {
+    font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--text-3); margin: 0 0 8px;
+  }
+  .hero-h { font-size: clamp(24px, 3.5vw, 36px); font-weight: 700; line-height: 1.2; margin: 0 0 10px; letter-spacing: -.02em; }
+  #overview .panel-sub { font-size: 13.5px; }
+
+  /* ── Cards ─────────────────────────────────────────────────────── */
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: var(--shadow); position: relative; transition: border-color .15s;
+  }
+  .card:hover { border-color: var(--line-2); }
+
+  /* ── Stories ───────────────────────────────────────────────────── */
+  .story-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+  .story { padding: 14px 16px; }
+  .story .title { font-weight: 600; font-size: 13.5px; line-height: 1.45; display: block; color: var(--text); }
+  a.title:hover { color: var(--accent); }
+  .story .summary { font-size: 12.5px; color: var(--text-2); margin: 5px 0 0; line-height: 1.55; }
+  .meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; font-size: 11px; color: var(--text-3); }
+  .meta .src { font-weight: 600; color: var(--text-2); text-transform: uppercase; letter-spacing: .04em; }
+  .meta .dot { color: var(--line-2); }
+  .meta .imp { color: var(--amber); font-weight: 600; }
+  .meta .cat { color: var(--accent); font-weight: 500; }
+  .story.feature { padding: 14px 16px; }
+  .story.feature .title { display: flex; gap: 10px; align-items: baseline; }
+  .story.feature .rank {
+    flex: none; font-size: 12px; font-weight: 700; min-width: 24px; color: var(--text-3);
+    font-family: var(--font-mono);
+  }
+
+  /* ── KPI row ───────────────────────────────────────────────────── */
+  .kpi-grid { display: grid; gap: 8px; margin-bottom: 20px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+  .kpi { padding: 16px 18px 18px; }
+  .kpi::after { display: none; }
+  .kpi-n {
+    font-size: clamp(22px, 3vw, 30px); font-weight: 700; letter-spacing: -.02em; line-height: 1;
+    color: var(--text); font-variant-numeric: tabular-nums;
+  }
+  .kpi-l { font-size: 11px; color: var(--text-3); margin-top: 6px; text-transform: uppercase; letter-spacing: .07em; font-weight: 600; }
+  .kpi-ic { position: absolute; top: 14px; right: 14px; font-size: 14px; color: var(--text-3); opacity: .5; }
+
+  /* dropdown */
+  .mini-select {
+    margin-left: auto; font: inherit; font-size: 11px; font-weight: 500; color: var(--text-2);
+    cursor: pointer; background: var(--surface-2); border: 1px solid var(--line); border-radius: 5px;
+    padding: 3px 20px 3px 8px; outline: none; transition: border-color .1s;
+    -webkit-appearance: none; appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--text-3) 50%),
+                      linear-gradient(135deg, var(--text-3) 50%, transparent 50%);
+    background-position: calc(100% - 10px) 55%, calc(100% - 6px) 55%;
+    background-size: 4px 4px, 4px 4px; background-repeat: no-repeat;
+  }
+  .mini-select:hover, .mini-select:focus { border-color: var(--accent); }
+  .mini-select option { background: var(--surface); color: var(--text); }
+
+  /* ── Bento ─────────────────────────────────────────────────────── */
+  .bento {
+    display: grid; grid-template-columns: repeat(12, 1fr); gap: 10px;
+    grid-auto-rows: minmax(120px, auto); grid-auto-flow: row dense; align-items: stretch;
+  }
+  .bento .b-3 { grid-column: span 3; } .bento .b-4 { grid-column: span 4; }
+  .bento .b-5 { grid-column: span 5; } .bento .b-6 { grid-column: span 6; }
+  .bento .b-7 { grid-column: span 7; } .bento .b-8 { grid-column: span 8; }
+  .bento .b-12 { grid-column: span 12; } .bento .row-2 { grid-row: span 2; }
+
+  .bento-feature {
+    padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; overflow: hidden;
+  }
+  .bf-kicker { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); }
+  .bf-num { font-size: clamp(32px, 5vw, 52px); font-weight: 700; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; color: var(--text); }
+  .bf-sub { color: var(--text-3); font-size: 12.5px; }
+  .bento-feature .donut-wrap { gap: 14px; }
+  .bento-feature .donut { width: 108px; height: 108px; }
+
+  .stat-tile { padding: 18px 20px; display: flex; flex-direction: column; justify-content: center; gap: 5px; }
+  .st-ic { font-size: 14px; color: var(--text-3); }
+  .st-n { font-size: clamp(22px, 2.8vw, 30px); font-weight: 700; line-height: 1; letter-spacing: -.02em; color: var(--text); font-variant-numeric: tabular-nums; }
+  .st-l { font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); }
+
+  @media (max-width: 1080px) {
+    .bento { grid-template-columns: repeat(6, 1fr); }
+    .bento .b-7, .bento .b-8 { grid-column: span 6; }
+    .bento .b-5, .bento .b-6 { grid-column: span 6; }
+    .bento .b-3, .bento .b-4 { grid-column: span 3; }
+    .bento .row-2 { grid-row: auto; }
+  }
+  @media (max-width: 600px) {
+    .bento { grid-template-columns: repeat(2, 1fr); }
+    .bento > * { grid-column: span 2 !important; }
+  }
+
+  /* ── Dashboard cards ───────────────────────────────────────────── */
+  .dash-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .dash-card { padding: 16px 18px; }
+  .dash-title {
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--text-3); margin-bottom: 14px; display: flex; align-items: center; gap: 8px;
+  }
+  .dash-title::before { content: ""; width: 3px; height: 12px; border-radius: 2px; background: var(--accent); flex: none; }
+  .newest { display: flex; flex-direction: column; gap: 1px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+  .newest:last-child { border-bottom: none; }
+  .newest-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .newest:hover .newest-name { color: var(--accent); }
+  .newest-meta { font-size: 10.5px; color: var(--text-3); }
+  .frontier-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .frontier-row:last-child { border-bottom: none; }
+  .frontier-lab { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); }
+  .frontier-name { font-size: 13px; font-weight: 500; color: var(--text); }
+  .frontier-row:hover .frontier-name { color: var(--accent); }
+  .frontier-meta { font-size: 10.5px; color: var(--text-3); text-align: right; white-space: nowrap; }
+
+  /* ── Bars ──────────────────────────────────────────────────────── */
+  .bar-row { display: grid; grid-template-columns: minmax(88px, 140px) 1fr auto; align-items: center; gap: 8px; margin: 5px 0; }
+  .bar-label { font-size: 11.5px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  a.bar-label:hover { color: var(--accent); }
+  .bar-track { position: relative; background: var(--surface-2); border-radius: 2px; height: 6px; overflow: hidden; }
+  .bar-fill {
+    height: 100%; min-width: 3px; transform-origin: left; transform: scaleX(0); border-radius: 2px;
+    background: var(--accent);
+  }
+  .panel.active .bar-fill { animation: grow .7s cubic-bezier(.2,.7,.3,1) forwards; }
+  .js .panel:not(.active) .bar-fill { transform: scaleX(1); }
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .bar-fill.closed { background: var(--text-3); }
+  .bar-val { font-size: 11.5px; color: var(--text-2); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bar-row.mini .bar-track { height: 4px; }
+
+  /* ── Benchmark charts ──────────────────────────────────────────── */
+  .chart { padding: 16px 18px; margin-bottom: 10px; }
+  .chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+  .chart-name { font-weight: 600; font-size: 13px; }
+  .chart-note { font-size: 11px; color: var(--text-3); }
+  .bench-news-head { font-size: 11px; font-weight: 600; margin: 24px 0 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); }
+  .bench-news-head .n { color: var(--text-3); font-weight: 500; }
+
+  /* ── Filter / search ───────────────────────────────────────────── */
+  .search { display: flex; align-items: center; gap: 8px; margin: 4px 0 8px; }
+  #model-search {
+    flex: 1; font-size: 13px; color: var(--text); font-family: var(--font);
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 6px; padding: 9px 13px; outline: none; transition: border-color .12s, box-shadow .12s;
+  }
+  #model-search::placeholder { color: var(--text-3); }
+  #model-search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow-soft); }
+  .search-count { font-size: 11.5px; color: var(--text-3); white-space: nowrap; }
+  .search-empty { color: var(--text-2); font-size: 13px; padding: 12px 0; }
+  .search-empty::before { content: "× "; color: var(--warn); }
+  .sortbar { display: flex; align-items: center; gap: 5px; margin: 6px 0 2px; flex-wrap: wrap; }
+  .sortbar .lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); }
+  .sort-btn {
+    font: inherit; font-size: 11px; font-weight: 500; color: var(--text-2); text-transform: uppercase; letter-spacing: .02em;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 4px 10px; cursor: pointer; transition: border-color .1s, color .1s;
+  }
+  .sort-btn:hover { border-color: var(--line-2); color: var(--text); }
+  .sort-btn.active { background: var(--accent); border-color: transparent; color: #fff; font-weight: 600; }
+
+  /* ── Models ────────────────────────────────────────────────────── */
+  .model[hidden] { display: none; }
+  .model-grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+  .model { padding: 12px 14px; }
+  .model-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+  .model .name { font-weight: 600; font-size: 13px; word-break: break-word; color: var(--text); }
+  a.name:hover { color: var(--accent); }
+  .model-specs { display: flex; gap: 6px; flex-wrap: wrap; color: var(--text-3); font-size: 11px; margin-top: 3px; }
+  .model-specs span:not(:first-child)::before { content: "· "; }
+  .model .summary { font-size: 12px; color: var(--text-2); margin-top: 5px; line-height: 1.5; }
+  .tag { flex: none; font-size: 10px; font-weight: 600; letter-spacing: .04em; padding: 2px 7px; border-radius: 4px; text-transform: uppercase; }
+  .tag-closed { background: rgba(220,38,38,.1); color: var(--warn); }
+  .tag-open { background: rgba(5,150,105,.1); color: var(--green); }
+
+  /* ── Global search results ─────────────────────────────────────── */
+  .gres { padding: 24px var(--pad) 80px; }
+  .gres .model, .gres .story { animation: panelIn .2s ease; }
+  .g-more {
+    grid-column: 1 / -1; margin: 12px 0 2px; padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3);
+  }
+
+  .footer {
+    margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
+    font-size: 11.5px; color: var(--text-3); text-align: center;
+  }
+  .footer a { color: var(--accent); }
+
+  /* ── Insights: segmented toggle ────────────────────────────────── */
+  .seg { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; }
+  .seg-btn {
+    font: inherit; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--text-3); background: transparent; border: none; cursor: pointer; padding: 3px 9px; transition: background .1s, color .1s;
+  }
+  .seg-btn:hover { color: var(--text); }
+  .seg-btn.active { background: var(--accent); color: #fff; }
+  .dash-title .unit, .dash-title .hot { margin-left: auto; font-size: 10px; font-weight: 500; color: var(--text-3); text-transform: none; letter-spacing: 0; }
+  .dash-title .hot { color: var(--accent); }
+
+  /* ── Donut charts ──────────────────────────────────────────────── */
+  .donut-wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .donut {
+    width: 130px; height: 130px; border-radius: 50%; position: relative; flex: none;
+    box-shadow: 0 0 0 1px var(--line) inset;
+  }
+  .donut-hole {
+    position: absolute; inset: 26%; background: var(--surface); border-radius: 50%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  }
+  .donut-total { font-size: 18px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+  .donut-cap { font-size: 9px; color: var(--text-3); text-transform: uppercase; letter-spacing: .07em; }
+  .legend { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 140px; }
+  .leg-row { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 2px 4px; border-radius: 4px; }
+  .leg-row:hover { background: var(--surface-2); }
+  .leg-dot { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+  .leg-label { color: var(--text); text-transform: capitalize; }
+  .leg-val { margin-left: auto; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+  .stat-line { margin-top: 10px; font-size: 11px; color: var(--text-3); }
+  .stat-line b { color: var(--text-2); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  /* ── Data tables ───────────────────────────────────────────────── */
+  .dtable { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .dtable th { text-align: left; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--text-3); padding: 0 8px 7px; border-bottom: 1px solid var(--line); }
+  .dtable td { padding: 6px 8px; border-bottom: 1px solid var(--line); color: var(--text-2); }
+  .dtable tr:last-child td { border-bottom: none; }
+  .dtable td a { color: var(--text); }
+  .dtable td a:hover { color: var(--accent); }
+  .dtable .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--accent); white-space: nowrap; }
+  .dtable th.num { text-align: right; }
+
+  /* ── Entity cloud ──────────────────────────────────────────────── */
+  .cloud { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cloud-tag {
+    display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 5px;
+    background: var(--surface-2); border: 1px solid var(--line); color: var(--text);
+    font-size: calc(10.5px + (var(--w) / 100) * 3.5px);
+  }
+  .cloud-tag:hover { border-color: var(--accent); color: var(--accent); }
+  .cloud-n { font-size: 10px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+
+  /* ── Source health ─────────────────────────────────────────────── */
+  .dash-card.wide { grid-column: 1 / -1; }
+  .health-grid { display: grid; gap: 2px 16px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+  .health-row { display: flex; align-items: center; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+  .health-dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+  .health-dot.ok { background: var(--green); }
+  .health-dot.err { background: var(--warn); }
+  .health-name { color: var(--text); flex: 1; }
+  .health-count { color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .health-date { color: var(--text-3); font-size: 10.5px; min-width: 70px; text-align: right; }
+
+  /* ── Videos ────────────────────────────────────────────────────── */
+  .vid-list { display: flex; flex-direction: column; gap: 6px; }
+  .vcard { padding: 0; overflow: hidden; }
+  .vcard[open] { border-color: var(--accent); }
+  .vsum {
+    display: flex; align-items: center; gap: 10px; padding: 12px 14px; cursor: pointer;
+    list-style: none; user-select: none;
+  }
+  .vsum::-webkit-details-marker { display: none; }
+  .vmarker { flex: none; width: 8px; height: 8px; border-right: 2px solid var(--text-3); border-bottom: 2px solid var(--text-3); transform: rotate(-45deg); transition: transform .15s; }
+  .vcard[open] .vmarker { transform: rotate(45deg); border-color: var(--accent); }
+  .vtitle { flex: 1; min-width: 0; font-size: 13.5px; font-weight: 500; color: var(--text); }
+  .vcard[open] .vtitle { color: var(--accent); }
+  .vmeta { display: flex; align-items: center; gap: 6px; flex: none; flex-wrap: wrap; justify-content: flex-end; }
+  .vdate { font-size: 10.5px; color: var(--text-3); font-variant-numeric: tabular-nums; }
+  .vbadge {
+    font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em;
+    color: var(--text-3); background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 4px; padding: 2px 6px; white-space: nowrap;
+  }
+  .vbadge.tech { color: var(--accent); border-color: var(--glow); }
+  .vbadge.queued { color: var(--text-3); }
+  .vbadge.partial { color: var(--amber); }
+  .vbody { padding: 4px 14px 14px 32px; border-top: 1px solid var(--line); }
+  .voverview { font-size: 13px; color: var(--text-2); margin: 10px 0 4px; }
+  .vqueued { font-size: 12.5px; color: var(--text-3); font-style: italic; margin: 10px 0; }
+  .vlabel { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); margin: 14px 0 7px; }
+  .vlabel .vn { font-weight: 500; }
+  .vtech td { vertical-align: top; }
+  .vt-name { color: var(--text); font-weight: 600; white-space: nowrap; }
+  .vt-kind { white-space: nowrap; }
+  .kind-tag {
+    font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .03em;
+    color: var(--text-2); background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 3px; padding: 1px 5px;
+  }
+  .vt-note { color: var(--text-2); font-size: 11.5px; width: 100%; }
+  .vwatch { display: inline-block; margin-top: 14px; font-size: 12px; font-weight: 600; color: var(--accent); }
+  .vwatch:hover { text-decoration: underline; }
+
+  /* ── Model category dropdowns ──────────────────────────────────── */
+  .cat-list { display: flex; flex-direction: column; gap: 6px; }
+  .model-cat-dd { padding: 0; overflow: hidden; }
+  .model-cat-dd[open] { border-color: var(--accent); }
+  .model-cat-dd[hidden] { display: none; }
+  .cat-sum { display: flex; align-items: center; gap: 10px; padding: 11px 14px; cursor: pointer; list-style: none; user-select: none; }
+  .cat-sum::-webkit-details-marker { display: none; }
+  .model-cat-dd[open] .vmarker { transform: rotate(45deg); border-color: var(--accent); }
+  .cat-name { font-size: 12.5px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--text); }
+  .model-cat-dd[open] .cat-name { color: var(--accent); }
+  .cat-shown { font-size: 10.5px; color: var(--text-3); }
+  .cat-count {
+    margin-left: auto; font-size: 12px; font-weight: 700; color: var(--text-2);
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 4px; padding: 1px 8px; font-variant-numeric: tabular-nums;
+  }
+  .cat-body { padding: 4px 14px 14px; border-top: 1px solid var(--line); }
+  .cat-note { font-size: 10.5px; color: var(--text-3); margin: 9px 0 10px; text-transform: uppercase; letter-spacing: .05em; }
+
+  /* ── Scroll progress ───────────────────────────────────────────── */
+  #progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: 50;
+    background: var(--accent); transition: width .08s linear; }
+
+  /* ── Chat dock ─────────────────────────────────────────────────── */
+  .chat-launch {
+    position: fixed; right: 20px; bottom: 20px; z-index: 60;
+    display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 12.5px; font-weight: 600;
+    color: #fff; background: var(--accent); border: none; cursor: pointer;
+    border-radius: 6px; padding: 10px 16px; box-shadow: 0 2px 8px var(--glow);
+    transition: background .12s, box-shadow .12s;
+  }
+  .chat-launch:hover { background: var(--accent-3); box-shadow: 0 4px 16px var(--glow); }
+  .chat-launch .spark { font-size: 13px; }
+  .chat-launch[hidden] { display: none; }
+
+  .chat-panel {
+    position: fixed; right: 20px; bottom: 20px; z-index: 61;
+    width: min(390px, calc(100vw - 28px)); height: min(540px, calc(100vh - 40px));
+    display: none; flex-direction: column; background: var(--panel);
+    border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .chat-panel.open { display: flex; animation: panelIn .2s ease; }
+  .chat-head { display: flex; align-items: center; gap: 8px; padding: 11px 13px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .chat-head .pulse { display: none; }
+  .chat-head .ttl { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--text); text-transform: uppercase; }
+  .chat-head .ttl b { color: var(--accent); }
+  .chat-head .x { margin-left: auto; background: transparent; border: none; color: var(--text-3); font-size: 16px; cursor: pointer; line-height: 1; padding: 3px 5px; border-radius: 4px; }
+  .chat-head .x:hover { color: var(--text); background: var(--surface-2); }
+  .chat-log { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .msg { font-size: 13px; line-height: 1.55; max-width: 92%; }
+  .msg.user { align-self: flex-end; background: var(--accent); color: #fff; border-radius: 10px 10px 2px 10px; padding: 8px 11px; }
+  .msg.bot { align-self: flex-start; color: var(--text-2); }
+  .msg.bot .who { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); margin-bottom: 3px; }
+  .msg.bot .txt { white-space: pre-wrap; }
+  .msg.bot.err .txt { color: var(--warn); }
+  .msg .src { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .msg .src a { font-size: 10.5px; color: var(--text-2); background: var(--surface-2); border: 1px solid var(--line); border-radius: 4px; padding: 2px 7px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .msg .src a:hover { border-color: var(--accent); color: var(--accent); }
+  .chat-hint { font-size: 12px; color: var(--text-3); line-height: 1.6; }
+  .chat-hint code { font-family: var(--font-mono); color: var(--accent); background: var(--surface-2); padding: 1px 5px; border-radius: 3px; border: 1px solid var(--line); font-size: 11px; }
+  .typing { display: inline-flex; gap: 3px; }
+  .typing i { width: 5px; height: 5px; border-radius: 50%; background: var(--text-3); animation: blink 1.2s infinite; }
+  .typing i:nth-child(2){ animation-delay: .2s; } .typing i:nth-child(3){ animation-delay: .4s; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .chat-form { display: flex; gap: 7px; padding: 10px; border-top: 1px solid var(--line); }
+  #chat-input {
+    flex: 1; font: inherit; font-size: 13px; color: var(--text); background: var(--surface-2);
+    border: 1px solid var(--line); border-radius: 5px; padding: 9px 11px; outline: none; resize: none; transition: border-color .12s;
+  }
+  #chat-input:focus { border-color: var(--accent); background: var(--surface); }
+  #chat-input:disabled { opacity: .55; }
+  .chat-send { font: inherit; font-size: 12.5px; font-weight: 600; color: #fff; background: var(--accent); border: none; border-radius: 5px; padding: 0 13px; cursor: pointer; transition: background .12s; }
+  .chat-send:hover:not(:disabled) { background: var(--accent-3); }
+  .chat-send:disabled { opacity: .5; cursor: default; }
+
+  /* ── Responsive ────────────────────────────────────────────────── */
+  @media (max-width: 760px) {
+    .shell { grid-template-columns: 1fr; }
+    nav.tabs {
+      position: sticky; top: 48px; flex-direction: row; min-height: 0; gap: 2px;
+      border-right: none; border-bottom: 1px solid var(--line); overflow-x: auto;
+      padding: 8px var(--pad); background: var(--bg); z-index: 30;
+    }
+    nav.tabs::before { display: none; }
+    nav.tabs button { white-space: nowrap; }
+    nav.tabs button.active { border-left: none; border-bottom: 2px solid var(--accent); margin-left: 0; padding-left: 10px; margin-bottom: -1px; }
+    .global-search .kbd { display: none; }
+    .clock { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, .panel.active, .panel.active .bar-fill { animation: none !important; }
+    .bar-fill { transform: scaleX(1) !important; }
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="topbar">
+  <div class="topbar-row">
+    <div class="brand"><span class="pulse"></span>AI<span class="slash">//</span>DAILY</div>
+    <div class="global-search">
+      <span class="gico">⌕</span>
+      <input id="global-search" type="search" placeholder="search models, papers, stories, releases…" autocomplete="off">
+      <span class="kbd">/</span>
+      <button id="g-clear" class="gclear" type="button" aria-label="Clear search" hidden>×</button>
+    </div>
+    <div class="topbar-meta">
+      <span class="clock">{{ date }}</span>
+      <button id="notify-btn" class="theme-toggle" type="button" aria-label="Enable morning alerts" hidden>
+        <span class="ico">🔔</span><span class="lbl">Alerts</span>
+      </button>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+        <span class="ico"></span><span class="lbl"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section id="g-wrap" class="gres" hidden>
+  <h2 class="panel-head">Search results</h2>
+  <p class="panel-sub"><span id="g-count"></span></p>
+  <p id="g-empty" class="search-empty" hidden>No matches.</p>
+  <div id="g-grid" class="story-grid"></div>
+</section>
+
+<div class="shell">
+  <nav class="tabs">
+    <button data-target="overview">Overview</button>
+    <button data-target="insights">Insights</button>
+    {% if top_stories %}<button data-target="top">Top <span class="badge">{{ top_stories|length }}</span></button>{% endif %}
+    {% if benchmark_charts or bench_news %}<button data-target="benchmarks">Benchmarks <span class="badge">{{ benchmark_charts|length }}</span></button>{% endif %}
+    {% if models_by_category %}<button data-target="models">Models <span class="badge">{% if models_total >= 1000 %}{{ (models_total / 1000)|round|int }}k{% else %}{{ models_total }}{% endif %}</span></button>{% endif %}
+    {% if videos %}<button data-target="videos">Videos <span class="badge">{{ videos_count }}</span></button>{% endif %}
+    {% for section in sections %}{% if section['items'] %}<button data-target="sec-{{ loop.index }}">{{ section['title'] }} <span class="badge">{{ section['items']|length }}</span></button>{% endif %}{% endfor %}
+  </nav>
+
+  <div class="wrap">
+
+    <section class="panel" id="overview">
+      <p class="hero-kicker">{{ date }}</p>
+      <h2 class="panel-head hero-h">AI Daily Digest</h2>
+      <p class="panel-sub">{{ total_items }} items across {{ source_count }} sources · {{ '{:,}'.format(models_total) }} models tracked.</p>
+
+      <div class="bento">
+
+        <div class="card bento-feature b-4 row-2">
+          <div>
+            <div class="bf-kicker">Live catalog</div>
+            <div class="bf-num" data-count="{{ dashboard.total_models }}">{{ dashboard.total_models }}</div>
+            <div class="bf-sub">models tracked across {{ dashboard.category_count }} categories</div>
+          </div>
+          {% if insights and insights.open_closed_donut.segments %}
+          <div class="donut-wrap">
+            <div class="donut" style="background: {{ insights.open_closed_donut.conic }}">
+              <div class="donut-hole"><span class="donut-total" data-count="{{ insights.open_closed_donut.total }}">{{ insights.open_closed_donut.total }}</span><span class="donut-cap">total</span></div>
+            </div>
+            <div class="legend">
+              {% for s in insights.open_closed_donut.segments %}
+              <div class="leg-row"><span class="leg-dot" style="background: {{ s.color }}"></span><span class="leg-label">{{ s.label }}</span><span class="leg-val">{{ '{:,}'.format(s.value) }}</span></div>
+              {% endfor %}
+            </div>
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="card stat-tile b-4"><span class="st-ic">⊞</span><div class="st-n" data-count="{{ dashboard.category_count }}">{{ dashboard.category_count }}</div><div class="st-l">Categories</div></div>
+        <div class="card stat-tile b-4"><span class="st-ic">◍</span><div class="st-n" data-count="{{ dashboard.open_count }}">{{ dashboard.open_count }}</div><div class="st-l">Open weights</div></div>
+        <div class="card stat-tile b-4"><span class="st-ic">⊘</span><div class="st-n" data-count="{{ dashboard.closed_count }}">{{ dashboard.closed_count }}</div><div class="st-l">Closed / API</div></div>
+        <div class="card stat-tile b-4"><span class="st-ic">⟳</span><div class="st-n" data-count="{{ dashboard.source_count }}">{{ dashboard.source_count }}</div><div class="st-l">Sources</div></div>
+
+        {% if dashboard.frontier %}
+        <div class="dash-card card b-4">
+          <div class="dash-title">Current frontier</div>
+          {% for f in dashboard.frontier %}
+          <a class="frontier-row" href="{{ f.url }}">
+            <span>
+              <span class="frontier-lab">{{ f.lab }}</span><br>
+              <span class="frontier-name">{{ f.title }}</span>
+            </span>
+            <span class="frontier-meta">{{ f.date }}{% if f.context %}<br>{{ '{:,}'.format(f.context) }} ctx{% endif %}</span>
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="dash-card card b-4">
+          <div class="dash-title">Recent activity · {{ dashboard.window_days }}d</div>
+          {% for a in dashboard.activity %}
+          <div class="bar-row">
+            <span class="bar-label">{{ a.label }}</span>
+            <div class="bar-track"><div class="bar-fill" style="width: {{ a.pct }}%"></div></div>
+            <span class="bar-val">{{ a.value }}</span>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="dash-card card b-8">
+          <div class="dash-title">Distribution
+            <select class="mini-select" data-views aria-label="Distribution metric">
+              <option value="category">By category</option>
+              <option value="task">By task</option>
+              <option value="framework">By framework</option>
+              <option value="license">Open vs closed</option>
+              {% if insights and insights.modality_donut.segments %}<option value="modality">By modality</option>{% endif %}
+            </select>
+          </div>
+          <div data-view="category">
+            {% for b in dashboard.cat_dist %}
+            <div class="bar-row"><span class="bar-label" title="{{ b.label }}">{{ b.label }}</span>
+              <div class="bar-track"><div class="bar-fill" style="width: {{ b.pct }}%"></div></div>
+              <span class="bar-val">{{ b.value }}</span></div>
+            {% endfor %}
+          </div>
+          <div data-view="task" hidden>
+            {% for b in insights.pipeline_tags %}
+            <div class="bar-row"><span class="bar-label" title="{{ b.label }}">{{ b.label }}</span>
+              <div class="bar-track"><div class="bar-fill" style="width: {{ b.pct }}%"></div></div>
+              <span class="bar-val">{{ b.value }}</span></div>
+            {% endfor %}
+          </div>
+          <div data-view="framework" hidden>
+            {% for b in insights.libraries %}
+            <div class="bar-row"><span class="bar-label" title="{{ b.label }}">{{ b.label }}</span>
+              <div class="bar-track"><div class="bar-fill" style="width: {{ b.pct }}%"></div></div>
+              <span class="bar-val">{{ b.value }}</span></div>
+            {% endfor %}
+          </div>
+          <div data-view="license" hidden>
+            {% for b in dashboard.open_closed %}
+            <div class="bar-row"><span class="bar-label">{{ b.label }}</span>
+              <div class="bar-track"><div class="bar-fill{% if b.closed %} closed{% endif %}" style="width: {{ b.pct }}%"></div></div>
+              <span class="bar-val">{{ b.value }}</span></div>
+            {% endfor %}
+            <div class="dash-title" style="margin-top:16px">Top closed-model labs</div>
+            {% for org, n in dashboard.top_providers %}
+            <div class="bar-row mini"><span class="bar-label">{{ org }}</span>
+              <div class="bar-track"><div class="bar-fill closed" style="width: {{ (100 * n / dashboard.top_providers[0][1])|round(1) }}%"></div></div>
+              <span class="bar-val">{{ n }}</span></div>
+            {% endfor %}
+          </div>
+          {% if insights and insights.modality_donut.segments %}
+          <div data-view="modality" hidden>
+            {% for s in insights.modality_donut.segments %}
+            <div class="bar-row"><span class="bar-label">{{ s.label }}</span>
+              <div class="bar-track"><div class="bar-fill" style="width: {{ s.pct }}%"></div></div>
+              <span class="bar-val">{{ s.value }}</span></div>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+
+        <div class="dash-card card b-4 row-2">
+          <div class="dash-title">Latest
+            <select class="mini-select" data-views aria-label="Feed">
+              <option value="models">Newest models</option>
+              {% if insights and insights.trending %}<option value="trending">Trending now</option>{% endif %}
+              {% if dashboard.recent_repos %}<option value="repos">Software releases</option>{% endif %}
+              {% if top_stories %}<option value="stories">Top stories</option>{% endif %}
+            </select>
+          </div>
+          <div data-view="models">
+            {% for m in dashboard.newest_models %}
+            <a class="newest" href="{{ m.url }}">
+              <span class="newest-name">{{ m.title.split(': ')[-1] }}</span>
+              <span class="newest-meta">{{ m.category }}{% if m.published_at %} · {{ m.published_at[:10] }}{% endif %}</span>
+            </a>
+            {% endfor %}
+          </div>
+          {% if insights and insights.trending %}
+          <div data-view="trending" hidden>
+            {% for t in insights.trending %}
+            <a class="newest" href="{{ t.url }}">
+              <span class="newest-name">{{ t.title }}</span>
+              <span class="newest-meta">{{ t.org }} · score {{ '{:,}'.format(t.score) }}</span>
+            </a>
+            {% endfor %}
+          </div>
+          {% endif %}
+          {% if dashboard.recent_repos %}
+          <div data-view="repos" hidden>
+            {% for r in dashboard.recent_repos %}
+            <a class="newest" href="{{ r.url }}">
+              <span class="newest-name">{{ r.title }}</span>
+              <span class="newest-meta">{{ r.source }}{% if r.published_at %} · {{ r.published_at[:10] }}{% endif %}</span>
+            </a>
+            {% endfor %}
+          </div>
+          {% endif %}
+          {% if top_stories %}
+          <div data-view="stories" hidden>
+            {% for it in top_stories[:8] %}
+            <a class="newest" href="{{ it.url }}">
+              <span class="newest-name">{{ it.title }}</span>
+              <span class="newest-meta">{{ it.source }} · ★ {{ it.importance }}{% if it.category %} · {{ it.category }}{% endif %}</span>
+            </a>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    {% if insights %}
+    <section class="panel" id="insights">
+      <h2 class="panel-head">Insights</h2>
+      <p class="panel-sub">Catalog-wide analytics across {{ dashboard.total_models }} models &amp; {{ total_items }} live items.</p>
+
+      <div class="kpi-grid">
+        <div class="kpi card"><div class="kpi-n" data-count="{{ insights.total_downloads }}">{{ insights.total_downloads }}</div><div class="kpi-l">Total downloads</div></div>
+        <div class="kpi card"><div class="kpi-n" data-count="{{ insights.total_likes }}">{{ insights.total_likes }}</div><div class="kpi-l">Total likes</div></div>
+        <div class="kpi card"><div class="kpi-n" data-count="{{ insights.median_ctx }}">{{ insights.median_ctx }}</div><div class="kpi-l">Median context</div></div>
+        <div class="kpi card"><div class="kpi-n" data-count="{{ insights.provider_count }}">{{ insights.provider_count }}</div><div class="kpi-l">API providers</div></div>
+        <div class="kpi card"><div class="kpi-n" data-count="{{ insights.pricing.free_count }}">{{ insights.pricing.free_count }}</div><div class="kpi-l">Free endpoints</div></div>
+        <div class="kpi card"><div class="kpi-n" data-count="{{ insights.pricing.priced_count }}">{{ insights.pricing.priced_count }}</div><div class="kpi-l">Priced endpoints</div></div>
+      </div>
+
+      <div class="dash-grid">
+
+        <div class="dash-card card">
+          <div class="dash-title">Top organizations
+            <span class="seg" id="org-seg">
+              <button class="seg-btn active" data-org="count">Models</button>
+              <button class="seg-btn" data-org="dl">Downloads</button>
+            </span>
+          </div>
+          <div data-org-view="count">
+            {% for b in insights.org_by_count %}
+            <div class="bar-row"><span class="bar-label" title="{{ b.label }}">{{ b.label }}</span>
+              <div class="bar-track"><div class="bar-fill" style="width: {{ b.pct }}%"></div></div>
+              <span class="bar-val">{{ b.value }}</span></div>
+            {% endfor %}
+          </div>
+          <div data-org-view="dl" hidden>
+            {% for b in insights.org_by_downloads %}
+            <div class="bar-row"><span class="bar-label" title="{{ b.label }}">{{ b.label }}</span>
+              <div class="bar-track"><div class="bar-fill" style="width: {{ b.pct }}%"></div></div>
+              <span class="bar-val">{{ '{:,.1f}M'.format(b.value / 1000000) if b.value >= 1000000 else '{:,}'.format(b.value) }}</span></div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="dash-card card">
+          <div class="dash-title">Modality split</div>
+          <div class="donut-wrap">
+            <div class="donut" style="background: {{ insights.modality_donut.conic }}">
+              <div class="donut-hole"><span class="donut-total" data-count="{{ insights.modality_donut.total }}">{{ insights.modality_donut.total }}</span><span class="donut-cap">models</span></div>
+            </div>
+            <div class="legend">
+              {% for s in insights.modality_donut.segments %}
+              <div class="leg-row"><span class="leg-dot" style="background: {{ s.color }}"></span><span class="leg-label">{{ s.label }}</span><span class="leg-val">{{ s.value }} · {{ s.pct }}%</span></div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-card card">
+          <div class="dash-title">Open vs. closed</div>
+          <div class="donut-wrap">
+            <div class="donut" style="background: {{ insights.open_closed_donut.conic }}">
+              <div class="donut-hole"><span class="donut-total" data-count="{{ insights.open_closed_donut.total }}">{{ insights.open_closed_donut.total }}</span><span class="donut-cap">models</span></div>
+            </div>
+            <div class="legend">
+              {% for s in insights.open_closed_donut.segments %}
+              <div class="leg-row"><span class="leg-dot" style="background: {{ s.color }}"></span><span class="leg-label">{{ s.label }}</span><span class="leg-val">{{ s.value }} · {{ s.pct }}%</span></div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-card card">
+          <div class="dash-title">Task distribution</div>
+          {% for b in insights.pipeline_tags %}
+          <div class="bar-row"><span class="bar-label" title="{{ b.label }}">{{ b.label }}</span>
+            <div class="bar-track"><div class="bar-fill" style="width: {{ b.pct }}%"></div></div>
+            <span class="bar-val">{{ b.value }}</span></div>
+          {% endfor %}
+        </div>
+
+        <div class="dash-card card">
+          <div class="dash-title">Frameworks</div>
+          {% for b in insights.libraries %}
+          <div class="bar-row"><span class="bar-label" title="{{ b.label }}">{{ b.label }}</span>
+            <div class="bar-track"><div class="bar-fill" style="width: {{ b.pct }}%"></div></div>
+            <span class="bar-val">{{ b.value }}</span></div>
+          {% endfor %}
+        </div>
+
+        <div class="dash-card card">
+          <div class="dash-title">Context windows</div>
+          {% for b in insights.context_dist %}
+          <div class="bar-row"><span class="bar-label">{{ b.label }}</span>
+            <div class="bar-track"><div class="bar-fill" style="width: {{ b.pct }}%"></div></div>
+            <span class="bar-val">{{ b.value }}</span></div>
+          {% endfor %}
+          <div class="stat-line">median <b>{{ '{:,}'.format(insights.median_ctx) }}</b> · max <b>{{ '{:,}'.format(insights.max_ctx) }}</b> tokens</div>
+        </div>
+
+        {% if insights.trending %}
+        <div class="dash-card card">
+          <div class="dash-title">Trending now <span class="hot">▲</span></div>
+          {% for t in insights.trending %}
+          <a class="newest" href="{{ t.url }}">
+            <span class="newest-name">{{ t.title }}</span>
+            <span class="newest-meta">{{ t.org }} · score {{ '{:,}'.format(t.score) }}</span>
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if insights.pricing.cheapest %}
+        <div class="dash-card card">
+          <div class="dash-title">Cheapest endpoints <span class="unit">$ / M tokens</span></div>
+          <table class="dtable">
+            <thead><tr><th>Model</th><th class="num">In</th><th class="num">Out</th></tr></thead>
+            <tbody>
+            {% for p in insights.pricing.cheapest %}
+            <tr><td><a href="{{ p.url }}" title="{{ p.title }}">{{ p.title }}</a></td>
+              <td class="num">{{ '%.3f'|format(p['in']) }}</td>
+              <td class="num">{{ '%.3f'|format(p['out']) }}</td></tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% endif %}
+
+        {% if insights.research_focus %}
+        <div class="dash-card card">
+          <div class="dash-title">Research focus <span class="unit">arXiv</span></div>
+          {% for b in insights.research_focus %}
+          <div class="bar-row"><span class="bar-label" title="{{ b.label }}">{{ b.label }}</span>
+            <div class="bar-track"><div class="bar-fill" style="width: {{ b.pct }}%"></div></div>
+            <span class="bar-val">{{ b.value }}</span></div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% if insights.discussions %}
+        <div class="dash-card card">
+          <div class="dash-title">Most-discussed</div>
+          {% for d in insights.discussions %}
+          <a class="newest" href="{{ d.url }}">
+            <span class="newest-name">{{ d.title }}</span>
+            <span class="newest-meta">{{ d.source }} · ▲ {{ d.score }}{% if d.comments %} · 💬 {{ d.comments }}{% endif %}</span>
+          </a>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="dash-card card">
+          <div class="dash-title">Importance distribution</div>
+          {% for b in insights.importance_hist %}
+          <div class="bar-row mini"><span class="bar-label">★ {{ b.label }}</span>
+            <div class="bar-track"><div class="bar-fill" style="width: {{ b.pct }}%"></div></div>
+            <span class="bar-val">{{ b.value }}</span></div>
+          {% endfor %}
+        </div>
+
+        {% if insights.top_entities %}
+        <div class="dash-card card wide">
+          <div class="dash-title">Most-mentioned entities</div>
+          <div class="cloud">
+            {% for e in insights.top_entities %}
+            <span class="cloud-tag" style="--w: {{ e.pct }}">{{ e.label }}<span class="cloud-n">{{ e.value }}</span></span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        {% if insights.source_health %}
+        <div class="dash-card card wide">
+          <div class="dash-title">Source health <span class="unit">{{ insights.source_health|length }} feeds</span></div>
+          <div class="health-grid">
+            {% for s in insights.source_health %}
+            <div class="health-row">
+              <span class="health-dot {{ 'ok' if s.ok else 'err' }}"></span>
+              <span class="health-name">{{ s.source }}</span>
+              <span class="health-count">{{ '{:,}'.format(s.count) }}</span>
+              <span class="health-date">{{ s.last or '—' }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+      </div>
+    </section>
+    {% endif %}
+
+    {% if top_stories %}
+    <section class="panel" id="top">
+      <h2 class="panel-head">Top stories</h2>
+      <p class="panel-sub">The {{ top_stories|length }} most important items today.</p>
+      <div class="story-grid">
+      {% for it in top_stories %}
+        <div class="story feature card" data-search="{{ (it.title ~ ' ' ~ it.source ~ ' ' ~ (it.category or '') ~ ' ' ~ (it.org or ''))|lower }}">
+          <a class="title" href="{{ it.url }}"><span class="rank">{{ loop.index }}</span><span>{{ it.title }}</span></a>
+          {% if it.summary %}<p class="summary">{{ it.summary }}</p>{% endif %}
+          <div class="meta">
+            <span class="src">{{ it.source }}</span>
+            <span class="imp">★ {{ it.importance }}</span>
+            {% if it.category %}<span class="dot">·</span><span class="cat">{{ it.category }}</span>{% endif %}
+          </div>
+        </div>
+      {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if benchmark_charts or bench_news %}
+    <section class="panel" id="benchmarks">
+      <h2 class="panel-head">Benchmarks</h2>
+      <p class="panel-sub">Live model rankings, refreshed every run.</p>
+      {% for ch in benchmark_charts %}
+      <div class="chart card">
+        <div class="chart-head"><span class="chart-name">{{ ch.name }}</span><span class="chart-note">{{ ch.note }}</span></div>
+        {% for b in ch.bars %}
+        <div class="bar-row">
+          <a class="bar-label" {% if b.url %}href="{{ b.url }}"{% endif %} title="{{ b.label }}">{{ b.label }}{% if b.closed %} <span class="tag tag-closed">C</span>{% endif %}</a>
+          <div class="bar-track"><div class="bar-fill{% if b.closed %} closed{% endif %}" style="width: {{ b.pct }}%"></div></div>
+          <span class="bar-val">{{ b.display }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+      {% if bench_news %}
+      <h3 class="bench-news-head">Benchmark &amp; eval news <span class="n">· {{ bench_news|length }}</span></h3>
+      <div class="story-grid">
+      {% for it in bench_news %}
+        <div class="story card" data-search="{{ (it.title ~ ' ' ~ it.source ~ ' ' ~ (it.category or '') ~ ' ' ~ (it.org or ''))|lower }}">
+          <a class="title" href="{{ it.url }}">{{ it.title }}</a>
+          {% if it.summary %}<p class="summary">{{ it.summary }}</p>{% endif %}
+          <div class="meta"><span class="src">{{ it.source }}</span>{% if it.importance %}<span class="imp">★ {{ it.importance }}</span>{% endif %}</div>
+        </div>
+      {% endfor %}
+      </div>
+      {% endif %}
+    </section>
+    {% endif %}
+
+    {% if models_by_category %}
+    <section class="panel" id="models">
+      <h2 class="panel-head">Models</h2>
+      <p class="panel-sub">{{ '{:,}'.format(models_total) }} models across {{ models_cat_count }} categories · expand a category to browse its top models · chatbot &amp; insights cover the whole catalog.</p>
+      <div class="search">
+        <input id="model-search" type="search" placeholder="filter models by name, org, or category…" autocomplete="off">
+        <span id="search-count" class="search-count"></span>
+      </div>
+      <div class="sortbar" id="sortbar">
+        <span class="lbl">Sort</span>
+        <button class="sort-btn active" data-sort="dl">Downloads</button>
+        <button class="sort-btn" data-sort="likes">Likes</button>
+        <button class="sort-btn" data-sort="trend">Trending</button>
+        <button class="sort-btn" data-sort="name">Name</button>
+      </div>
+      <p id="search-empty" class="search-empty" hidden>No models match your search.</p>
+      <div class="cat-list">
+      {% for c in models_by_category %}
+        <details class="model-cat-dd card" data-cat="{{ c.cat|lower }}">
+          <summary class="cat-sum">
+            <span class="vmarker"></span>
+            <span class="cat-name">{{ c.cat }}</span>
+            <span class="cat-shown"></span>
+            <span class="cat-count">{{ '{:,}'.format(c.total) }}</span>
+          </summary>
+          <div class="cat-body">
+            <div class="cat-note">Top {{ c.shown|length }} by downloads{% if c.total > c.shown|length %} · of {{ '{:,}'.format(c.total) }} total{% endif %}</div>
+            <div class="model-grid">
+            {% for m in c.shown %}
+              <div class="model card"
+                   data-dl="{{ m.metadata.downloads or 0 }}" data-likes="{{ m.metadata.likes or 0 }}"
+                   data-trend="{{ m.metadata.trending_score or 0 }}" data-name="{{ m.title|lower }}"
+                   data-search="{{ (m.title ~ ' ' ~ (m.org or '') ~ ' ' ~ c.cat ~ ' ' ~ (m.metadata.provider or '') ~ (' closed proprietary' if m.metadata.closed_source else ' open'))|lower }}">
+                <div class="model-top">
+                  <a class="name" href="{{ m.url }}">{{ m.title }}</a>
+                  {% if m.metadata.closed_source %}<span class="tag tag-closed">Closed</span>
+                  {% elif m.source_kind == 'model' and m.source == 'huggingface' %}<span class="tag tag-open">Open</span>{% endif %}
+                </div>
+                <div class="model-specs">
+                  {% if m.org and m.org != m.title.split('/')[0] %}<span>{{ m.org }}</span>{% endif %}
+                  {% if m.metadata.context_length %}<span>{{ '{:,}'.format(m.metadata.context_length) }} ctx</span>{% endif %}
+                </div>
+                {% if m.summary %}<div class="summary">{{ m.summary }}</div>{% endif %}
+              </div>
+            {% endfor %}
+            </div>
+          </div>
+        </details>
+      {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if videos %}
+    <section class="panel" id="videos">
+      <h2 class="panel-head">Videos</h2>
+      <p class="panel-sub">{{ videos[0].org }} · {{ videos_done }} of {{ videos_count }} fully analyzed · every topic &amp; tech mentioned.</p>
+
+      {% if video_tools %}
+      <div class="dash-card card" style="margin-bottom:16px">
+        <div class="dash-title">Most-mentioned tools across all videos</div>
+        {% for b in video_tools %}
+        <div class="bar-row">
+          <span class="bar-label" title="{{ b.label }} · {{ b.kind }}">{{ b.label }}</span>
+          <div class="bar-track"><div class="bar-fill" style="width: {{ b.pct }}%"></div></div>
+          <span class="bar-val">{{ b.value }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="vid-list">
+      {% for v in videos %}
+        <details class="vcard card" data-search="{{ (v.title ~ ' ' ~ v.org ~ ' ' ~ (v.topics|join(' ')) ~ ' ' ~ (v.tech|map(attribute='name')|join(' ')))|lower }}">
+          <summary class="vsum">
+            <span class="vmarker"></span>
+            <span class="vtitle">{{ v.title }}</span>
+            <span class="vmeta">
+              {% if v.published_at %}<span class="vdate">{{ v.published_at }}</span>{% endif %}
+              {% if v.pending %}<span class="vbadge queued">queued</span>
+              {% elif v.partial %}<span class="vbadge partial">no captions</span>
+              {% else %}<span class="vbadge">{{ v.topics|length }} topics</span><span class="vbadge tech">{{ v.tech|length }} tech</span>{% endif %}
+            </span>
+          </summary>
+          <div class="vbody">
+            {% if v.pending %}
+            <p class="vqueued">Analysis queued — the full topic &amp; tech breakdown is filled in on an upcoming run.</p>
+            {% else %}
+            {% if v.overview %}<p class="voverview">{{ v.overview }}</p>{% endif %}
+            {% if v.topics %}
+            <div class="vlabel">Topics</div>
+            <div class="chips">{% for t in v.topics %}<span class="chip">{{ t }}</span>{% endfor %}</div>
+            {% endif %}
+            {% if v.tech %}
+            <div class="vlabel">Tech mentioned <span class="vn">· {{ v.tech|length }}</span></div>
+            <table class="dtable vtech">
+              <tbody>
+              {% for t in v.tech %}
+              <tr>
+                <td class="vt-name">{{ t.name }}</td>
+                <td class="vt-kind"><span class="kind-tag">{{ t.kind }}</span></td>
+                <td class="vt-note">{{ t.note }}</td>
+              </tr>
+              {% endfor %}
+              </tbody>
+            </table>
+            {% endif %}
+            {% endif %}
+            <a class="vwatch" href="{{ v.url }}" target="_blank" rel="noopener">Watch on YouTube →</a>
+          </div>
+        </details>
+      {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% for section in sections %}
+    {% if section['items'] %}
+    <section class="panel" id="sec-{{ loop.index }}">
+      <h2 class="panel-head">{{ section['title'] }}</h2>
+      <p class="panel-sub">{{ section['items']|length }} items.</p>
+      <div class="story-grid">
+      {% for it in section['items'] %}
+        <div class="story card" data-search="{{ (it.title ~ ' ' ~ it.source ~ ' ' ~ (it.category or '') ~ ' ' ~ (it.org or ''))|lower }}">
+          <a class="title" href="{{ it.url }}">{{ it.title }}</a>
+          {% if it.summary %}<p class="summary">{{ it.summary }}</p>{% endif %}
+          <div class="meta">
+            <span class="src">{{ it.source }}</span>
+            {% if it.importance %}<span class="imp">★ {{ it.importance }}</span>{% endif %}
+            {% if it.category %}<span class="dot">·</span><span class="cat">{{ it.category }}</span>{% endif %}
+            {% if it.org %}<span class="dot">·</span><span>{{ it.org }}</span>{% endif %}
+          </div>
+        </div>
+      {% endfor %}
+      </div>
+    </section>
+    {% endif %}
+    {% endfor %}
+
+    <div class="footer">
+      generated {{ generated_at }} · <a href="index.html">browse archive →</a>
+    </div>
+
+  </div>
+</div>
+
+<button id="chat-launch" class="chat-launch" type="button"><span class="spark">✦</span> Ask AI</button>
+<div id="chat-panel" class="chat-panel" role="dialog" aria-label="Ask AI">
+  <div class="chat-head">
+    <span class="pulse"></span>
+    <span class="ttl">Ask <b>AI//Daily</b></span>
+    <button id="chat-close" class="x" type="button" aria-label="Close">×</button>
+  </div>
+  <div id="chat-log" class="chat-log"></div>
+  <form id="chat-form" class="chat-form">
+    <textarea id="chat-input" rows="1" placeholder="Ask about models, papers, videos…" autocomplete="off"></textarea>
+    <button id="chat-send" class="chat-send" type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+  // ── Theme toggle ──
+  (function () {
+    var btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    var ico = btn.querySelector('.ico'), lbl = btn.querySelector('.lbl');
+    function paint() {
+      var dark = document.documentElement.classList.contains('dark');
+      ico.textContent = dark ? '☀' : '☾';
+      lbl.textContent = dark ? 'Light' : 'Dark';
+    }
+    btn.addEventListener('click', function () {
+      var html = document.documentElement;
+      var dark = html.classList.toggle('dark');
+      html.classList.toggle('light', !dark);
+      try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      paint();
+    });
+    paint();
+  })();
+
+  // ── Global search (clones matching cards across the whole digest) ──
+  (function () {
+    var input = document.getElementById('global-search');
+    if (!input) return;
+    var clearBtn = document.getElementById('g-clear');
+    var kbd = document.querySelector('.global-search .kbd');
+    var gWrap = document.getElementById('g-wrap');
+    var gGrid = document.getElementById('g-grid');
+    var gCount = document.getElementById('g-count');
+    var gEmpty = document.getElementById('g-empty');
+    var nav = document.querySelector('nav.tabs');
+    var shell = document.querySelector('.shell');
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.shell [data-search]'));
+    // The page only holds a rendered subset of models; the server can search
+    // the whole catalog (500k+). Same-origin when served, else hit :8765.
+    var SEARCH_ENDPOINT = /^https?:$/.test(window.location.protocol)
+      ? '/search' : 'http://localhost:8765/search';
+    var srvTimer, localUrls = {}, localN = 0;
+    function esc(s) { return (s || '').replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function fmtN(n) { return n >= 1e6 ? (n / 1e6).toFixed(1) + 'M'
+      : n >= 1e3 ? (n / 1e3).toFixed(1) + 'k' : '' + n; }
+
+    function run() {
+      var q = input.value.trim().toLowerCase();
+      clearBtn.hidden = !q;
+      if (kbd) kbd.hidden = !!q;
+      if (!q) {
+        gWrap.hidden = true;
+        shell.style.display = '';
+        gGrid.innerHTML = '';
+        clearTimeout(srvTimer);
+        return;
+      }
+      shell.style.display = 'none';
+      gWrap.hidden = false;
+      gGrid.innerHTML = '';
+      localUrls = {};
+      var n = 0, frag = document.createDocumentFragment();
+      for (var i = 0; i < cards.length && n < 400; i++) {
+        if (cards[i].dataset.search.indexOf(q) !== -1) {
+          var c = cards[i].cloneNode(true);
+          c.hidden = false;
+          var a = c.querySelector('a[href]');
+          if (a) localUrls[a.getAttribute('href')] = 1;
+          frag.appendChild(c);
+          n++;
+        }
+      }
+      localN = n;
+      gGrid.appendChild(frag);
+      gEmpty.hidden = n !== 0;
+      gCount.textContent = (n ? (n + ' on-page result' + (n !== 1 ? 's' : '')) : 'No on-page results')
+        + ' for "' + q + '" · searching full catalog…';
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      // Query the full 500k+ catalog via the server (debounced).
+      clearTimeout(srvTimer);
+      srvTimer = setTimeout(function () { serverSearch(q); }, 250);
+    }
+
+    function serverSearch(q) {
+      fetch(SEARCH_ENDPOINT + '?q=' + encodeURIComponent(q))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (input.value.trim().toLowerCase() !== q) return;   // stale
+          var extra = (d.results || []).filter(function (x) { return !localUrls[x.url]; });
+          if (extra.length) {
+            var head = document.createElement('div');
+            head.className = 'g-more';
+            head.textContent = 'More from the full catalog (' + extra.length
+              + (extra.length >= 60 ? '+' : '') + ')';
+            gGrid.appendChild(head);
+            var frag = document.createDocumentFragment();
+            extra.forEach(function (x) {
+              var card = document.createElement('div');
+              card.className = 'story card';
+              var meta = '<span class="src">' + esc(x.kind) + '</span>'
+                + (x.org ? '<span class="dot">·</span><span>' + esc(x.org) + '</span>' : '')
+                + (x.category ? '<span class="dot">·</span><span class="cat">' + esc(x.category) + '</span>' : '')
+                + (x.downloads ? '<span class="dot">·</span><span>' + fmtN(x.downloads) + ' dl</span>' : '');
+              card.innerHTML = '<a class="title" href="' + esc(x.url) + '" target="_blank" rel="noopener">'
+                + esc(x.title) + '</a><div class="meta">' + meta + '</div>';
+              frag.appendChild(card);
+            });
+            gGrid.appendChild(frag);
+          }
+          gEmpty.hidden = (localN + extra.length) !== 0;
+          gCount.textContent = localN + ' on-page · ' + extra.length
+            + (extra.length >= 60 ? '+' : '') + ' in full catalog for "' + q + '"';
+        })
+        .catch(function () {
+          gCount.textContent = localN + ' on-page result' + (localN !== 1 ? 's' : '')
+            + ' for "' + q + '" · (start the server — python -m chat — to search all '
+            + 'models)';
+        });
+    }
+    input.addEventListener('input', run);
+    clearBtn.addEventListener('click', function () { input.value = ''; run(); input.focus(); });
+    input.addEventListener('keydown', function (e) { if (e.key === 'Escape') { input.value = ''; run(); input.blur(); } });
+    // "/" focuses search (terminal-style)
+    document.addEventListener('keydown', function (e) {
+      if (e.key === '/' && document.activeElement !== input &&
+          !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) {
+        e.preventDefault(); input.focus();
+      }
+    });
+  })();
+
+  // ── Tabs + in-panel model filter + count-up ──
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('nav.tabs button'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+
+    function countUp(panel) {
+      Array.prototype.forEach.call(panel.querySelectorAll('[data-count]'), function (el) {
+        var target = parseInt(el.dataset.count, 10) || 0;
+        if (target <= 0) { el.textContent = target; return; }
+        var start = performance.now(), dur = 850;
+        function step(now) {
+          var t = Math.min((now - start) / dur, 1);
+          var eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = Math.round(target * eased).toLocaleString();
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+    function show(id) {
+      panels.forEach(function (p) { p.classList.toggle('active', p.id === id); });
+      tabs.forEach(function (t) { t.classList.toggle('active', t.dataset.target === id); });
+      var active = document.getElementById(id);
+      if (active) countUp(active);
+      window.scrollTo({ top: 0, behavior: 'instant' in document.documentElement.style ? 'instant' : 'auto' });
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.target); }); });
+    if (tabs.length) { show(tabs[0].dataset.target); }
+
+    var input = document.getElementById('model-search');
+    if (input) {
+      var dds = Array.prototype.slice.call(document.querySelectorAll('#models .model-cat-dd'));
+      var countEl = document.getElementById('search-count');
+      var emptyEl = document.getElementById('search-empty');
+      var total = document.querySelectorAll('#models .model').length;
+      function filter() {
+        var q = input.value.trim().toLowerCase();
+        if (!q) {                       // reset: collapse all, show every category
+          dds.forEach(function (d) {
+            d.hidden = false; d.open = false;
+            var s = d.querySelector('.cat-shown'); if (s) s.textContent = '';
+            Array.prototype.forEach.call(d.querySelectorAll('.model'), function (m) { m.hidden = false; });
+          });
+          emptyEl.hidden = true; countEl.textContent = '';
+          return;
+        }
+        var shown = 0;
+        dds.forEach(function (d) {       // open matching categories, hide empty ones
+          var n = 0;
+          Array.prototype.forEach.call(d.querySelectorAll('.model'), function (m) {
+            var hit = m.dataset.search.indexOf(q) !== -1;
+            m.hidden = !hit;
+            if (hit) { n++; shown++; }
+          });
+          d.hidden = n === 0;
+          d.open = n > 0;
+          var s = d.querySelector('.cat-shown');
+          if (s) s.textContent = n ? '· ' + n + ' match' + (n !== 1 ? 'es' : '') : '';
+        });
+        emptyEl.hidden = shown !== 0;
+        countEl.textContent = shown + ' of top ' + total + ' shown';
+      }
+      input.addEventListener('input', filter);
+    }
+  })();
+
+  // ── Scroll progress bar ──
+  (function () {
+    var bar = document.getElementById('progress');
+    if (!bar) return;
+    function upd() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max * 100) : 0) + '%';
+    }
+    window.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  })();
+
+  // ── Keyboard nav: ← / → switch tabs ──
+  (function () {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll('nav.tabs button'));
+    if (!tabs.length) return;
+    document.addEventListener('keydown', function (e) {
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      var i = 0;
+      tabs.forEach(function (t, k) { if (t.classList.contains('active')) i = k; });
+      i = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      tabs[i].click();
+      tabs[i].scrollIntoView({ block: 'nearest', inline: 'center' });
+    });
+  })();
+
+  // ── Insights: org leaderboard toggle (models ⇄ downloads) ──
+  (function () {
+    var seg = document.getElementById('org-seg');
+    if (!seg) return;
+    var btns = Array.prototype.slice.call(seg.querySelectorAll('.seg-btn'));
+    var views = Array.prototype.slice.call(document.querySelectorAll('[data-org-view]'));
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.classList.toggle('active', x === b); });
+        views.forEach(function (v) { v.hidden = v.dataset.orgView !== b.dataset.org; });
+      });
+    });
+  })();
+
+  // ── Overview in-card dropdowns (distribution / feed switchers) ──
+  (function () {
+    Array.prototype.forEach.call(document.querySelectorAll('select[data-views]'), function (sel) {
+      var card = sel.closest('.dash-card');
+      if (!card) return;
+      var views = Array.prototype.slice.call(card.querySelectorAll('[data-view]'));
+      function upd() {
+        views.forEach(function (v) {
+          var on = v.dataset.view === sel.value;
+          v.hidden = !on;
+          if (on) {   // replay the bar-grow animation on the newly shown set
+            Array.prototype.forEach.call(v.querySelectorAll('.bar-fill'), function (f) {
+              f.style.animation = 'none'; void f.offsetWidth; f.style.animation = '';
+            });
+          }
+        });
+      }
+      sel.addEventListener('change', upd);
+      upd();
+    });
+  })();
+
+  // ── Models: live re-sort within each category ──
+  (function () {
+    var bar = document.getElementById('sortbar');
+    if (!bar) return;
+    var btns = Array.prototype.slice.call(bar.querySelectorAll('.sort-btn'));
+    var grids = Array.prototype.slice.call(document.querySelectorAll('#models .model-grid'));
+    function sortBy(key) {
+      grids.forEach(function (g) {
+        var cards = Array.prototype.slice.call(g.children);
+        cards.sort(function (a, b) {
+          if (key === 'name') return (a.dataset.name || '').localeCompare(b.dataset.name || '');
+          return (parseInt(b.dataset[key] || 0, 10)) - (parseInt(a.dataset[key] || 0, 10));
+        });
+        cards.forEach(function (c) { g.appendChild(c); });
+      });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        btns.forEach(function (x) { x.classList.toggle('active', x === b); });
+        sortBy(b.dataset.sort);
+      });
+    });
+  })();
+
+  // ── PWA: service worker + morning push subscription ──
+  (function () {
+    if (!('serviceWorker' in navigator)) return;
+    var btn = document.getElementById('notify-btn');
+    var swReg = null;
+    var secure = location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+    var supported = secure && ('PushManager' in window) && ('Notification' in window);
+
+    navigator.serviceWorker.register('/sw.js').then(function (r) { swReg = r; paint(); }).catch(function () {});
+
+    function lbl(t) { if (btn) { var l = btn.querySelector('.lbl'); if (l) l.textContent = t; } }
+    function paint() {
+      if (!btn) return;
+      if (!supported) { btn.hidden = true; return; }
+      btn.hidden = false;
+      lbl(Notification.permission === 'granted' ? 'Alerts on' : 'Alerts');
+    }
+    function b64(base64) {
+      var pad = '='.repeat((4 - base64.length % 4) % 4);
+      var raw = atob((base64 + pad).replace(/-/g, '+').replace(/_/g, '/'));
+      var arr = new Uint8Array(raw.length);
+      for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
+      return arr;
+    }
+    if (btn) btn.addEventListener('click', async function () {
+      try {
+        lbl('…');
+        var perm = await Notification.requestPermission();
+        if (perm !== 'granted') { lbl('Blocked'); return; }
+        var reg = swReg || await navigator.serviceWorker.ready;
+        var pk = (await (await fetch('/push/key')).json()).publicKey;
+        if (!pk) { lbl('No key'); return; }
+        var sub = await reg.pushManager.getSubscription();
+        if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(pk) });
+        await fetch('/push/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(sub) });
+        lbl('Alerts on');
+        fetch('/push/test', { method: 'POST' }).catch(function () {});
+      } catch (e) { lbl('Error'); }
+    });
+    paint();
+  })();
+
+  // ── Chat dock (talks to the local RAG server at /chat) ──
+  (function () {
+    var launch = document.getElementById('chat-launch');
+    var panel = document.getElementById('chat-panel');
+    if (!launch || !panel) return;
+    var log = document.getElementById('chat-log');
+    var form = document.getElementById('chat-form');
+    var input = document.getElementById('chat-input');
+    var sendBtn = document.getElementById('chat-send');
+    var served = /^https?:$/.test(window.location.protocol);
+    // Same-origin when served by the chat server; otherwise hit it directly.
+    var ENDPOINT = served ? '/chat' : 'http://localhost:8765/chat';
+    var greeted = false;
+
+    function open() {
+      panel.classList.add('open'); launch.hidden = true;
+      if (!greeted) { greeted = true; greet(); }
+      if (served) input.focus();
+    }
+    function close() { panel.classList.remove('open'); launch.hidden = false; }
+
+    function bubble(cls, html) {
+      var d = document.createElement('div');
+      d.className = 'msg ' + cls; d.innerHTML = html;
+      log.appendChild(d); log.scrollTop = log.scrollHeight;
+      return d;
+    }
+    function esc(s) { return (s || '').replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+    function greet() {
+      var ask = 'Ask me anything about the models, papers, releases, or the video breakdowns — e.g. “which models have over 1M context?” or “what tools did the latest video cover?”';
+      var hint = served ? '' :
+        '<div class="chat-hint">Answers come from the local server — start it with <code>python -m chat</code> (and keep Ollama running).</div>';
+      bubble('bot', '<div class="who">AI Daily</div><div class="txt">' + ask + '</div>' + hint);
+    }
+
+    async function ask(q) {
+      bubble('user', esc(q));
+      input.value = '';
+      var thinking = bubble('bot', '<div class="who">AI Daily</div><span class="typing"><i></i><i></i><i></i></span>');
+      sendBtn.disabled = true; input.disabled = true;
+      try {
+        var res = await fetch(ENDPOINT, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: q })
+        });
+        var data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || ('HTTP ' + res.status));
+        var html = '<div class="who">AI Daily</div><div class="txt">' + esc(data.answer) + '</div>';
+        if (data.sources && data.sources.length) {
+          html += '<div class="src">' + data.sources.map(function (s) {
+            return '<a href="' + esc(s.url) + '" target="_blank" rel="noopener" title="' + esc(s.title) + '">' + esc(s.kind) + ' · ' + esc(s.title.slice(0, 42)) + '</a>';
+          }).join('') + '</div>';
+        }
+        thinking.innerHTML = html;
+      } catch (e) {
+        thinking.classList.add('err');
+        thinking.innerHTML = '<div class="who">AI Daily</div><div class="txt">' + esc('Error: ' + e.message + '. Is the chat server (python -m chat) and Ollama running?') + '</div>';
+      } finally {
+        sendBtn.disabled = false; input.disabled = false; input.focus();
+        log.scrollTop = log.scrollHeight;
+      }
+    }
+
+    launch.addEventListener('click', open);
+    document.getElementById('chat-close').addEventListener('click', close);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = input.value.trim();
+      if (q) ask(q);
+    });
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "_comment": "Curated benchmark scores rendered as bar charts in the digest. Numbers below are a snapshot sourced from llm-stats.com leaderboards as of June 2026 — verify/update them before fully trusting. Each chart: name, note (source/date), fmt ('num'|'int'), and scores [{model, score, org, closed}]. Empty 'scores' hides a chart. The live download/likes/context/trending/pricing charts always render regardless of this file.",
+  "charts": [
+    {
+      "name": "SWE-bench Verified (%)",
+      "note": "Agentic coding · source: llm-stats.com · as of Jun 2026",
+      "fmt": "num",
+      "scores": [
+        {"model": "Claude Mythos Preview", "score": 93.9, "org": "Anthropic", "closed": true},
+        {"model": "Claude Opus 4.8", "score": 88.6, "org": "Anthropic", "closed": true},
+        {"model": "Claude Opus 4.7", "score": 87.6, "org": "Anthropic", "closed": true},
+        {"model": "Claude Opus 4.5", "score": 80.9, "org": "Anthropic", "closed": true},
+        {"model": "Gemini 3.1 Pro", "score": 80.6, "org": "Google", "closed": true},
+        {"model": "DeepSeek-V4-Pro-Max", "score": 80.6, "org": "DeepSeek", "closed": false},
+        {"model": "MiniMax M3", "score": 80.5, "org": "MiniMax", "closed": false},
+        {"model": "Qwen3.7 Max", "score": 80.4, "org": "Qwen", "closed": false},
+        {"model": "Kimi K2.6", "score": 80.2, "org": "Moonshot", "closed": false},
+        {"model": "GPT-5.2", "score": 80.0, "org": "OpenAI", "closed": true}
+      ]
+    },
+    {
+      "name": "GPQA Diamond (%)",
+      "note": "Graduate-level reasoning · source: llm-stats.com · as of Jun 2026",
+      "fmt": "num",
+      "scores": [
+        {"model": "Claude Mythos Preview", "score": 94.6, "org": "Anthropic", "closed": true},
+        {"model": "Gemini 3.1 Pro", "score": 94.3, "org": "Google", "closed": true},
+        {"model": "Claude Opus 4.7", "score": 94.2, "org": "Anthropic", "closed": true},
+        {"model": "GPT-5.5", "score": 93.6, "org": "OpenAI", "closed": true},
+        {"model": "Claude Opus 4.8", "score": 93.6, "org": "Anthropic", "closed": true},
+        {"model": "GPT-5.2 Pro", "score": 93.2, "org": "OpenAI", "closed": true},
+        {"model": "GPT-5.4", "score": 92.8, "org": "OpenAI", "closed": true},
+        {"model": "Qwen3.7 Max", "score": 92.4, "org": "Qwen", "closed": false},
+        {"model": "Gemini 3 Pro", "score": 91.9, "org": "Google", "closed": true},
+        {"model": "Kimi K2.6", "score": 90.5, "org": "Moonshot", "closed": false}
+      ]
+    },
+    {
+      "name": "AIME 2025 (%)",
+      "note": "Competition math · source: llm-stats.com · as of Jun 2026",
+      "fmt": "num",
+      "scores": [
+        {"model": "GPT-5.2 Pro", "score": 100.0, "org": "OpenAI", "closed": true},
+        {"model": "Kimi K2-Thinking", "score": 100.0, "org": "Moonshot", "closed": false},
+        {"model": "Grok-4 Heavy", "score": 100.0, "org": "xAI", "closed": true},
+        {"model": "Gemini 3 Pro", "score": 100.0, "org": "Google", "closed": true},
+        {"model": "GPT-5.2", "score": 100.0, "org": "OpenAI", "closed": true},
+        {"model": "Claude Opus 4.6", "score": 99.8, "org": "Anthropic", "closed": true},
+        {"model": "Gemini 3 Flash", "score": 99.7, "org": "Google", "closed": true},
+        {"model": "LongCat-Flash-Thinking", "score": 99.6, "org": "Meituan", "closed": false},
+        {"model": "Nemotron 3 Nano 30B", "score": 99.2, "org": "NVIDIA", "closed": false},
+        {"model": "GPT-OSS 20B (high)", "score": 98.7, "org": "OpenAI", "closed": false}
+      ]
+    },
+    {
+      "name": "LMArena Elo (text overall)",
+      "note": "Paste latest from lmarena.ai — left empty until a full list is available",
+      "fmt": "int",
+      "scores": []
+    }
+  ]
+}

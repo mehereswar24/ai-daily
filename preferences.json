@@ -1,0 +1,21 @@
+{
+  "_comment": "Edit to personalize the digest. Boost = importance bump (+points). Ignore = drop entirely.",
+  "boost_categories": {
+    "VLA": 2,
+    "Reasoning": 1,
+    "CodeAgent": 1,
+    "ComputerUse": 1
+  },
+  "ignore_categories": [],
+  "boost_orgs": {
+    "Anthropic": 2,
+    "OpenAI": 1,
+    "Google DeepMind": 1
+  },
+  "ignore_orgs": [],
+  "ignore_keywords": [
+    "uncensored",
+    "waifu",
+    "nsfw"
+  ]
+}
